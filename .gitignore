@@ -1,0 +1,19 @@
+# Build trees (reproducible with ./build.sh)
+build/
+build-ninja/
+cmake-build-*/
+out/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.ninja
+.ninja_*
+
+# Artifacts
+*.o
+*.a
+*.gcm
+*.bpe
