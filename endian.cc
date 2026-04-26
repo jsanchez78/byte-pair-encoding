@@ -1,4 +1,5 @@
 module;
+
 #include <cstdint>
 #include <cstdio>
 module endian;
@@ -112,7 +113,8 @@ bool fread32(uint32_t &val, FILE *file)
 
 bool fread64(uint64_t &val, FILE *file)
 {
-    if (isBigEndian()){
+    if (isBigEndian())
+    {
         return fread(&val, 8, 1, file);
     }
     else 
@@ -121,7 +123,14 @@ bool fread64(uint64_t &val, FILE *file)
         size_t count = fread(aux, 1, 8, file);
         if (count != 8) return false;
 
-        val = (aux[0] << 56) | (aux[1] << 48) | (aux[2] << 40) | (aux[3] << 32) | (aux[4] << 24) | (aux[5] << 16) | (aux[6] << 8) | aux[7];
+        val = (static_cast<uint64_t>(aux[0]) << 56) |
+              (static_cast<uint64_t>(aux[1]) << 48) |
+              (static_cast<uint64_t>(aux[2]) << 40) |
+              (static_cast<uint64_t>(aux[3]) << 32) |
+              (static_cast<uint64_t>(aux[4]) << 24) |
+              (static_cast<uint64_t>(aux[5]) << 16) |
+              (static_cast<uint64_t>(aux[6]) << 8)  |
+              (static_cast<uint64_t>(aux[7]));
         return true;
     }
 }
