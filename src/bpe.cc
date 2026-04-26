@@ -13,6 +13,9 @@ int main(int argc, char *argv[])
         if (std::strcmp(argv[i], "-v") == 0 || std::strcmp(argv[i], "--verbose") == 0) {
             continue;
         }
+        if (std::strcmp(argv[i], "-t") == 0 || std::strcmp(argv[i], "--tokens") == 0) {
+            continue;
+        }
         if (argv[i][0] == '-') {
             std::fprintf(stderr, "Unknown option: %s\n", argv[i]);
             return 1;
@@ -40,10 +43,12 @@ int main(int argc, char *argv[])
     }
 
     bool verbose = false;
+    bool tokens  = false;
     for (int i = 1; i < argc; ++i) {
-        if (std::strcmp(argv[i], "-v") == 0 || std::strcmp(argv[i], "--verbose") == 0) {
+        if (std::strcmp(argv[i], "-v") == 0 || std::strcmp(argv[i], "--verbose") == 0)
             verbose = true;
-        }
+        if (std::strcmp(argv[i], "-t") == 0 || std::strcmp(argv[i], "--tokens") == 0)
+            tokens = true;
     }
 
     const std::string outpath = std::string(path) + ".bpe";
@@ -59,9 +64,11 @@ int main(int argc, char *argv[])
     config.block_sz_opt = false;
     config.verbose_opt = false;
     config.block_sz = kDefaultBlockSize;
+    config.vocab_size = kDefaultVocabSize;
     config.input = const_cast<char *>(path);
     config.output = outp;
     config.verbose_opt = verbose;
+    config.tokens_opt  = tokens;
 
     compress(config);
 

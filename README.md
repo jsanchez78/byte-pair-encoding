@@ -4,8 +4,13 @@
 
 ## Basic Usage
 
+### Build 
 ```sh
 ./scripts/build.sh
+```
+
+### Character compression
+```sh
 ./build-ninja/bpe -v examples/example.txt
 ```
 
@@ -15,4 +20,17 @@ Y = Za
 X = Yb
 
 XdXac
+```
+
+### Token compression
+```sh
+./build-ninja/bpe -t examples/example.txt
+```
+
+```
+256 -> (97, 97)
+257 -> (256, 97)
+258 -> (257, 98)
+
+258, 100, 258, 97, 99
 ```
