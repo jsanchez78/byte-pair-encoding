@@ -19,11 +19,11 @@ add_library(bpe_compress)
 target_sources(bpe_compress
     PUBLIC
         FILE_SET CXX_MODULES FILES
-            bpe.cppm
-            compress.cppm
-            endian.cppm
+            src/bpe.cppm
+            src/compress.cppm
+            src/endian.cppm
 )
-target_sources(bpe_compress PRIVATE compress.cc endian.cc)
+target_sources(bpe_compress PRIVATE src/compress.cc src/endian.cc)
 
 target_compile_features(bpe_compress PUBLIC cxx_std_23)
 
@@ -33,7 +33,7 @@ target_compile_options(bpe_compress
         $<$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>:-Wall -Wextra -Wpedantic>
 )
 
-add_executable(bpe bpe.cc)
+add_executable(bpe src/bpe.cc)
 target_link_libraries(bpe PRIVATE bpe_compress)
 
 message(STATUS "Configured: bpe_compress (library), bpe (tool)")

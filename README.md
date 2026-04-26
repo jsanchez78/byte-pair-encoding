@@ -5,8 +5,8 @@
 ## Basic Usage
 
 ```sh
-./build.sh
-./build-ninja/bpe -v example.txt
+./scripts/build.sh
+./build-ninja/bpe -v examples/example.txt
 ```
 
 ```
