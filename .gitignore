@@ -12,9 +12,16 @@ Makefile
 *.ninja
 .ninja_*
 
-# Env
+# Python
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
+# Local data & benchmarks
 data/
 
 # Artifacts

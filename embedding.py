@@ -9,13 +9,10 @@ OUT_DIM = 512
 
 rng = np.random.default_rng(42)
 
-# Embedding table: 2D matrix 
-E = rng.standard_normal(
-    (VOCAB_SZ, HIDDEN_DIM),
-    dtype=np.float32
-)
+# Embedding table: 2D matrix
+E = rng.standard_normal((VOCAB_SZ, HIDDEN_DIM), dtype=np.float32)
 
-# Fake token IDS 
+# Fake token IDS
 token_ids = [42, 1337, 7, 999, 256]
 
 # Embedding lookup
@@ -23,23 +20,22 @@ embeddings = E[token_ids]
 
 x = embeddings[-1]
 
-# Projection weight matrix 
-W = rng.standard_normal(
-    (OUT_DIM, HIDDEN_DIM),
-    dtype=np.float32
-)
+# Projection weight matrix
+W = rng.standard_normal((OUT_DIM, HIDDEN_DIM), dtype=np.float32)
 
 W_py = W.tolist()
 x_py = x.tolist()
 
+
 def gemv_naive(W_rows, vec):
     res = []
     for row in W_rows:
-        acc = 0.0 
-        for w, v in zip(row, vec):
-            acc += w * v 
+        acc = 0.0
+        for w, v in zip(row, vec, strict=True):
+            acc += w * v
         res.append(acc)
-    return res 
+    return res
+
 
 def gemv_numpy(W_mat, vec):
     return W_mat @ vec
@@ -66,6 +62,4 @@ if __name__ == "__main__":
     print(f"output shape:     {y_numpy.shape}")
     print(f"Naive Python:     {t_naive:.3f} ms")
     print(f"NumPy GEMV:       {t_numpy:.4f} ms")
-    print(f"Speedup:          {t_naive / t_numpy:.0f}x faster") 
-
-
+    print(f"Speedup:          {t_naive / t_numpy:.0f}x faster")

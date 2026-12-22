@@ -25,7 +25,9 @@ def generate_data():
     df = pl.DataFrame(
         {
             "user_id": rng.integers(0, 100_000, size=N_ROWS, dtype=np.int32),
-            "model": rng.choice(["local-7b", "local-14b", "cloud-frontier"], size=N_ROWS),
+            "model": rng.choice(
+                ["local-7b", "local-14b", "cloud-frontier"], size=N_ROWS
+            ),
             "tokens": rng.integers(10, 2000, size=N_ROWS, dtype=np.int32),
             "latency_ms": rng.exponential(scale=120.0, size=N_ROWS).astype(np.float32),
         }
