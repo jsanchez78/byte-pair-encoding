@@ -12,6 +12,11 @@ Makefile
 *.ninja
 .ninja_*
 
+# Env
+.venv/
+
+data/
+
 # Artifacts
 *.o
 *.a
